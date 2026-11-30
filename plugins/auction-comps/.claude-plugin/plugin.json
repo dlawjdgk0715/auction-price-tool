@@ -1,6 +1,6 @@
 {
   "name": "auction-comps",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "경매 인근 매각사례·진행물건 조사와 동네 매매사례 정리(전세가율 포함)를 카카오 지도 핀 보고서로 출력합니다.",
   "author": {
     "name": "dlawjdgk0715"

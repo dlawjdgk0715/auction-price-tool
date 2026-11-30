@@ -38,11 +38,8 @@ def search(q: str, root: Path) -> str:
     if m:
         case = f"{m.group(1)}-{m.group(2)}"
         page = root / "경매조사" / case / "index.html"
-        if page.exists():  # 경매 보고서 위에도 같은 검색창을 붙여서 다른 검색으로 이어갈 수 있게
-            bar = ('<form action="/" style="display:flex;gap:8px;max-width:720px;margin:14px 20px 0">'
-                   f'<input name="q" value="{case}" style="flex:1;padding:10px 12px;border:1.5px solid #e6e9ef;border-radius:10px;font:700 16px sans-serif">'
-                   '<button style="border:0;border-radius:10px;padding:0 18px;background:#2a78d6;color:#fff;font:700 14px sans-serif">검색</button></form>')
-            return page.read_text(encoding="utf-8").replace("<body>", "<body>" + bar, 1)
+        if page.exists():  # 경매 보고서에도 같은 검색창이 들어 있다
+            return page.read_text(encoding="utf-8")
         return rpt.render_message(q, f"<b>{case}</b> 사건은 아직 조사한 적이 없어요.<br>"
                                      "사건 조사는 탱크옥션 로그인과 화면 조작이 필요해서 이 페이지에서 바로 할 수 없어요. "
                                      f"Claude에게 <b>\"{case} 매각사례 조사해줘\"</b>라고 요청하면 보고서를 만든 뒤 여기서도 검색됩니다.")

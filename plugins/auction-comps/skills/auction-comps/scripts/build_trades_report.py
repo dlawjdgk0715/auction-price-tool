@@ -209,7 +209,8 @@ function initMap(){if(!window.kakao?.maps){$('map').style.display='none';$('noma
   new kakao.maps.Marker({map,position:c,zIndex:20,image:new kakao.maps.MarkerImage('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),new kakao.maps.Size(40,55),{offset:new kakao.maps.Point(20,55)})});
   const tl=document.createElement('div');tl.className='tl';tl.innerHTML='<b></b> 100·300·500m';tl.firstChild.textContent=T.label;new kakao.maps.CustomOverlay({map,position:c,content:tl,yAnchor:3.2,zIndex:21});
   kakao.maps.event.addListener(map,'zoom_changed',()=>drawMap(LAST));
-  new ResizeObserver(()=>{if(!fit&&$('map').offsetWidth)drawMap(LAST)}).observe($('map'));update()})}
+  const fix=()=>{if(!$('map').offsetWidth)return;map.relayout();if(!fit)drawMap(LAST)}; // 숨은 탭에서 열려도 지도 회색 영역 없게
+  new ResizeObserver(fix).observe($('map'));document.addEventListener('visibilitychange',fix);update()})}
 // ---------- 갱신: 모든 변경은 여기 하나로 ----------
 function update(focus){LAST=filtered();chips.all.forEach(f=>f());$('d0').value=S.d0;$('d1').value=S.d1;[$('d0'),$('d1')].forEach(i=>{i.min=DMIN;i.max=iso(NOW)});
  $('vP').textContent=S.years.size?[...S.years].sort().join('·')+'년':S.d0.slice(2)+' ~ '+S.d1.slice(2);

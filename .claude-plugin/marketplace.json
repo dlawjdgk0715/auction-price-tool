@@ -11,7 +11,7 @@
       "name": "auction-comps",
       "source": "./plugins/auction-comps",
       "description": "경매 인근 매각사례 조사(탱크옥션·법원경매정보·온비드)와 동네 매매사례 정리, 입지 분석, 필터 가능한 카카오 지도 보고서",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
